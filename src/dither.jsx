@@ -32,38 +32,7 @@ function blockCanvas(img, w, h, block) {
 }
 
 
-// Erase the image's own edges so the photograph dissolves into the paper
-// instead of ending on a hard rectangle.
-function applyFade(ctx, w, h, fade) {
-  if (!fade) return
-  ctx.save()
-  ctx.globalCompositeOperation = 'destination-out'
-  const narrow = typeof window !== 'undefined' && window.innerWidth < 700
-  if (fade.includes('x') && !narrow) {
-    const band = w * 0.16
-    let g = ctx.createLinearGradient(0, 0, band, 0)
-    g.addColorStop(0, 'rgba(0,0,0,1)')
-    g.addColorStop(1, 'rgba(0,0,0,0)')
-    ctx.fillStyle = g
-    ctx.fillRect(0, 0, band, h)
-    g = ctx.createLinearGradient(w, 0, w - band, 0)
-    g.addColorStop(0, 'rgba(0,0,0,1)')
-    g.addColorStop(1, 'rgba(0,0,0,0)')
-    ctx.fillStyle = g
-    ctx.fillRect(w - band, 0, band, h)
-  }
-  if (fade.includes('T') || fade.includes('t')) {
-    const band = h * (fade.includes('T') ? 0.46 : 0.3)
-    const g = ctx.createLinearGradient(0, 0, 0, band)
-    g.addColorStop(0, 'rgba(0,0,0,1)')
-    g.addColorStop(1, 'rgba(0,0,0,0)')
-    ctx.fillStyle = g
-    ctx.fillRect(0, 0, w, band)
-  }
-  ctx.restore()
-}
-
-export function DitherCanvas({ src, width, height, className, fade = "", startBlock = 38, endBlock = 10 }) {
+export function DitherCanvas({ src, width, height, className, startBlock = 38, endBlock = 10 }) {
   const ref = useRef(null)
 
   useEffect(() => {
@@ -86,7 +55,6 @@ export function DitherCanvas({ src, width, height, className, fade = "", startBl
       ctx.fillStyle = '#f9f9f9'
       ctx.fillRect(0, 0, width, height)
       ctx.drawImage(base, 0, 0, base.width, base.height, 0, 0, base.width * 14, base.height * 14)
-      applyFade(ctx, width, height, fade)
     }
 
     const start = () => {
@@ -161,7 +129,6 @@ export function DitherCanvas({ src, width, height, className, fade = "", startBl
             ctx.restore()
           }
         }
-        applyFade(ctx, width, height, fade)
         raf = requestAnimationFrame(ambient)
       }
 
@@ -177,7 +144,6 @@ export function DitherCanvas({ src, width, height, className, fade = "", startBl
         ctx.fillStyle = '#f9f9f9'
         ctx.fillRect(0, 0, width, height)
         ctx.drawImage(blockFrame, 0, 0, blockFrame.width, blockFrame.height, 0, 0, blockFrame.width * block, blockFrame.height * block)
-        applyFade(ctx, width, height, fade)
 
         if (p < 1) {
           raf = requestAnimationFrame(frame)
@@ -197,8 +163,7 @@ export function DitherCanvas({ src, width, height, className, fade = "", startBl
           ctx.imageSmoothingEnabled = true
           ctx.drawImage(img, fit.dx, fit.dy, fit.dw, fit.dh)
           ctx.globalAlpha = 1
-          applyFade(ctx, width, height, fade)
-          if (a < 1) {
+            if (a < 1) {
             raf = requestAnimationFrame(crossfade)
           } else {
             makeRegions()
@@ -225,7 +190,7 @@ export function DitherCanvas({ src, width, height, className, fade = "", startBl
       cancelAnimationFrame(raf)
       reduce.removeEventListener('change', onReduceChange)
     }
-  }, [src, width, height, startBlock, endBlock, fade])
+  }, [src, width, height, startBlock, endBlock])
 
   return <canvas ref={ref} className={className} aria-hidden="true" />
 }

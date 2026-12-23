@@ -229,10 +229,10 @@ function Hero() {
           width={1800}
           height={1150}
           className="hero-photo"
-          fade="xt"
         />
       </div>
       <div className="hero-glow" aria-hidden="true" />
+      <div className="hero-wash" aria-hidden="true" />
       <div className="hero-inner">
         <div className="hero-copy">
           <h1 className="h1">
@@ -765,7 +765,6 @@ function PricingBand() {
             width={960}
             height={1080}
             className="pricing-photo"
-            fade="x"
           />
         </div>
       </div>
