@@ -903,27 +903,37 @@ figure {
 /* tabs + steps */
 .tabs {
   display: flex;
-  gap: 28px;
-  border-bottom: 1px solid var(--line-subtle);
+  align-items: flex-start;
+  gap: 20px;
+  border-bottom: 1px solid #ede8e8;
+  overflow-x: auto;
 }
 .tab {
+  position: relative;
   font-family: var(--mono);
   font-weight: 500;
-  font-size: 15px;
-  letter-spacing: 0.6px;
-  text-transform: uppercase;
-  color: var(--fg-secondary);
-  padding: 0 0 14px;
-  border-bottom: 2px solid transparent;
-  margin-bottom: -1px;
-  transition: color 0.2s ease, border-color 0.2s ease;
-}
-.tab:hover {
-  color: var(--carbon);
+  font-size: 16px;
+  line-height: 1.7;
+  letter-spacing: 0.8px;
+  text-transform: none;
+  color: var(--ink);
+  padding: 0 0 16px;
+  border-bottom: 0;
+  margin-bottom: 0;
+  white-space: nowrap;
+  transition: color 0.15s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.15s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.15s cubic-bezier(0.4, 0, 0.2, 1);
 }
 .tab.is-active {
-  color: var(--sky-hover);
-  border-bottom-color: var(--sky);
+  color: var(--sky);
+}
+.tab.is-active::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background-image: linear-gradient(90deg, var(--sky) 0%, rgba(113, 205, 255, 0) 100%);
 }
 .steps {
   display: flex;
@@ -1488,6 +1498,12 @@ figure {
   }
 }
 
+@media (min-width: 640px) {
+  .tabs {
+    gap: 32px;
+  }
+}
+
 @media (max-width: 599px) {
   .trusted-list {
     display: grid;
@@ -1817,15 +1833,7 @@ figure {
   color: var(--carbon);
   max-width: none;
 }
-.tab {
-  font-size: 16px;
-  letter-spacing: 0.8px;
-  text-transform: none;
-  padding-bottom: 14px;
-}
-.tab.is-active {
-  color: var(--sky);
-}
+
 .step-title {
   font-weight: 500;
   font-size: 20px;
@@ -1963,6 +1971,9 @@ figure {
   }
   .tab {
     font-size: 20px;
+  }
+  .tabs {
+    gap: 40px;
   }
   .step-title {
     font-size: 24px;
