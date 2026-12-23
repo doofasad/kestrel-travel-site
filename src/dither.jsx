@@ -38,7 +38,8 @@ function applyFade(ctx, w, h, fade) {
   if (!fade) return
   ctx.save()
   ctx.globalCompositeOperation = 'destination-out'
-  if (fade.includes('x')) {
+  const narrow = typeof window !== 'undefined' && window.innerWidth < 700
+  if (fade.includes('x') && !narrow) {
     const band = w * 0.16
     let g = ctx.createLinearGradient(0, 0, band, 0)
     g.addColorStop(0, 'rgba(0,0,0,1)')

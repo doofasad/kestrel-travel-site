@@ -41,8 +41,8 @@ function Banner({ onDismiss }) {
     <div className="banner" role="region" aria-label="Announcement">
       <p className="banner-text">
         <span className="banner-slash">/ </span>
-        Hotel commissions now settle weekly.
-        {' '}
+        <span className="banner-long">Hotel commissions now settle weekly. </span>
+        <span className="banner-short">Commissions settle weekly. </span>
         <a className="banner-link" href="#pricing">
           See what changed →
         </a>

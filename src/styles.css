@@ -252,6 +252,9 @@ figure {
   text-align: center;
   margin: 0;
 }
+.banner-short {
+  display: none;
+}
 .banner-slash {
   color: var(--fg-tertiary);
 }
@@ -1456,15 +1459,21 @@ figure {
 
 @media (max-width: 599px) {
   .banner {
-    padding: 5px 34px 5px 8px;
+    padding: 5px 26px 5px 8px;
   }
   .banner-text {
-    font-size: 10.5px;
+    font-size: 10px;
     letter-spacing: 0;
     white-space: nowrap;
   }
   .banner-close {
     right: 8px;
+  }
+  .banner-long {
+    display: none;
+  }
+  .banner-short {
+    display: inline;
   }
 }
 
