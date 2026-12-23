@@ -187,7 +187,7 @@ export function DitherCanvas({ src, width, height, className, fade = "", startBl
         const settle = blockCanvas(img, width, height, endBlock)
         settled = blockCanvas(img, width, height, ambientBlock)
         const fit = coverFit(img, width, height)
-        const fade = (t) => {
+        const crossfade = (t) => {
           if (stopped) return
           const a = Math.min((t - fadeStart) / fadeMs, 1)
           ctx.imageSmoothingEnabled = false
@@ -198,13 +198,13 @@ export function DitherCanvas({ src, width, height, className, fade = "", startBl
           ctx.globalAlpha = 1
           applyFade(ctx, width, height, fade)
           if (a < 1) {
-            raf = requestAnimationFrame(fade)
+            raf = requestAnimationFrame(crossfade)
           } else {
             makeRegions()
             raf = requestAnimationFrame(ambient)
           }
         }
-        raf = requestAnimationFrame(fade)
+        raf = requestAnimationFrame(crossfade)
       }
 
       raf = requestAnimationFrame(frame)
