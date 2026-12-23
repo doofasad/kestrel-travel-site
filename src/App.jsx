@@ -39,6 +39,7 @@ function Reveal({ as: Tag = 'div', className = '', delay = 0, children, ...rest 
 function Banner({ onDismiss }) {
   return (
     <div className="banner" role="region" aria-label="Announcement">
+      <div className="banner-inner">
       <p className="banner-text">
         <span className="banner-slash">/ </span>
         <span className="banner-long">Hotel commissions now settle weekly. </span>
@@ -47,6 +48,7 @@ function Banner({ onDismiss }) {
           See what changed →
         </a>
       </p>
+      </div>
       <button type="button" className="banner-close" aria-label="Dismiss announcement" onClick={onDismiss}>
         <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
           <path d="M3 3l8 8M11 3l-8 8" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
@@ -275,7 +277,7 @@ function TrustedBy() {
           {PARTNERS.map((name) => (
             <li key={name} className="trusted-item">
               <PartnerMark name={name} />
-              <span>{name}</span>
+              <span className="trusted-name">{name}</span>
             </li>
           ))}
         </ul>
