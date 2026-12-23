@@ -1495,6 +1495,9 @@ figure {
     gap: 8px 0;
     justify-items: center;
   }
+  .trusted-item {
+    padding: 0 0 16px;
+  }
   .banner {
     padding: 5px 26px 5px 8px;
   }
@@ -1750,6 +1753,12 @@ figure {
   line-height: 1.7;
 }
 
+/* nav: links are font-mono 16px tracking .64px, px-4 py-2 (leading 1.7 from body) */
+.nav-trigger {
+  font-size: 16px;
+  line-height: 1.7;
+}
+
 /* trusted: px-6 py-8 md:px-12 lg:px-20; label font-mono 10px tracking 1.6px leading-none */
 .trusted {
   padding: 32px 24px;
@@ -1775,13 +1784,12 @@ figure {
   font-size: 16px;
   letter-spacing: normal;
   line-height: 1.7;
-  line-height: 1;
   color: var(--ink);
   gap: 6px;
   min-height: 48px;
-  padding: 0 8px;
+  padding: 0 8px 16px;
   border-radius: 8px;
-  align-items: center;
+  align-items: flex-end;
 }
 
 /* inventory: px-5 md:px-20 pt-8 pb-16 md:pt-12 md:pb-24; h2 leading-[1.1] md:leading-[1.3];
