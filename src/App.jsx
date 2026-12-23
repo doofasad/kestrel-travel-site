@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { Fragment, useEffect, useRef, useState } from 'react'
 import { DitherCanvas } from './dither.jsx'
 import { PixelIcon, LogoMark, Chevron, PartnerMark } from './icons.jsx'
 
@@ -323,86 +323,161 @@ function Inventory() {
 /* ------------------------------------------------------------ search & book */
 
 const PRODUCTS = {
-  FLIGHT: [
-    {
-      n: '01',
-      title: 'Discovery',
-      body: 'No destination in mind? The agent turns a budget and a rough idea into real places, priced by what it actually costs to get there.',
-    },
-    {
-      n: '02',
-      title: 'Search',
-      body: 'Live fares across 640 airlines, with the trade-offs that matter, times, stops and bags, written in plain language.',
-    },
-    {
-      n: '03',
-      title: 'Book',
-      body: 'Travellers, seats, payment. The agent collects what is missing and closes the sale in one checkout, with one reference back.',
-    },
-    {
-      n: '04',
-      title: 'Manage',
-      body: 'Changes, exchanges and refunds. The agent reads the fare rules and quotes the real cost before it touches the booking.',
-    },
-  ],
-  HOTEL: [
-    {
-      n: '01',
-      title: 'Discovery',
-      body: 'A neighbourhood, a budget and a reason to be there is enough. The agent shortlists places it can actually hold.',
-    },
-    {
-      n: '02',
-      title: 'Search',
-      body: '1.9 million properties with the details that decide a stay: cancellation window, breakfast, distance to the venue.',
-    },
-    {
-      n: '03',
-      title: 'Book',
-      body: 'Room, rate and guest names. The agent confirms the policy it is booking under before it charges anything.',
-    },
-    {
-      n: '04',
-      title: 'Manage',
-      body: 'Late arrival, an extra night, changed dates. The agent re-quotes the stay and keeps the same reservation record.',
-    },
-  ],
-  'CAR RENTAL': [
-    {
-      n: '01',
-      title: 'Discovery',
-      body: 'Pick-up point and a rough plan. The agent finds counters that are still open when the flight lands.',
-    },
-    {
-      n: '02',
-      title: 'Search',
-      body: '24,000 pick-up locations with the inclusions that get missed: mileage, fuel, second driver, cross-border rules.',
-    },
-    {
-      n: '03',
-      title: 'Book',
-      body: 'Licence, age and payment. The agent fills the counter form and returns one voucher the traveller can show.',
-    },
-    {
-      n: '04',
-      title: 'Manage',
-      body: 'Extensions, upgrades and early returns, priced before anything is changed.',
-    },
-  ],
+  FLIGHT: {
+    accent: 'var(--sky)',
+    time: '9:41',
+    steps: [
+      {
+        n: '01',
+        title: 'Discovery',
+        body: 'No destination in mind? The agent turns a budget and a rough idea into real places, priced by what it actually costs to get there.',
+        thread: [
+          { from: 'user', text: 'Find me somewhere warm in March, under $450.' },
+          {
+            from: 'agent',
+            text: 'Three that fit your budget',
+            cards: [
+              { img: 'stop-1', title: 'Lisbon', dates: 'Mar 14 to 21', price: '$312', unit: 'round trip' },
+              { img: 'stop-2', title: 'Marrakesh', dates: 'Mar 14 to 21', price: '$389', unit: 'round trip' },
+              { img: 'stop-3', title: 'Tulum', dates: 'Mar 14 to 21', price: '$431', unit: 'round trip' },
+            ],
+          },
+          { from: 'agent', text: 'Which one should I hold?' },
+        ],
+      },
+      {
+        n: '02',
+        title: 'Search',
+        body: 'Live fares across 640 airlines, with the trade-offs that matter, times, stops and bags, written in plain language.',
+        thread: [
+          { from: 'user', text: 'Delhi to Lisbon, 12 to 19 March, two of us.' },
+          { from: 'agent', text: 'TAP direct, $604 each return. Out 10:20pm, back 1:15pm.' },
+          { from: 'agent', text: 'Gulf Air is $58 less and leaves at midday. Which one?' },
+        ],
+      },
+      {
+        n: '03',
+        title: 'Book',
+        body: 'Travellers, seats, payment. The agent collects what is missing and closes the sale in one checkout, with one reference back.',
+        thread: [
+          { from: 'user', text: 'The TAP one. Me and Maya.' },
+          { from: 'agent', text: "I need Maya's date of birth to issue the ticket." },
+          { from: 'user', text: '2 June 1994.' },
+          { from: 'agent', text: 'Booked. $1,208 total. Ref KST-4M2QP7, tickets are in your inbox.' },
+        ],
+      },
+      {
+        n: '04',
+        title: 'Manage',
+        body: 'Changes, exchanges and refunds. The agent reads the fare rules and quotes the real cost before it touches the booking.',
+        thread: [
+          { from: 'user', text: 'Can we fly back on the 22nd instead?' },
+          { from: 'agent', text: 'Same fare class, with an $85 change fee plus a $40 fare difference.' },
+          { from: 'user', text: 'Do it.' },
+          { from: 'agent', text: 'Moved to 22 March, 1:15pm. New tickets sent.' },
+        ],
+      },
+    ],
+  },
+  HOTEL: {
+    accent: 'var(--red)',
+    time: '9:52',
+    steps: [
+      {
+        n: '01',
+        title: 'Search',
+        body: 'A neighbourhood, a budget and a reason to be there is enough. The agent shortlists places it can actually hold.',
+        thread: [
+          { from: 'user', text: 'A room in Lisbon near Alfama, under €200 a night.' },
+          {
+            from: 'agent',
+            text: 'Three near Alfama.',
+            cards: [
+              { img: 'stop-1', title: 'Casa do Rio', dates: 'Mar 12 to 19', price: '€164', unit: 'per night' },
+              { img: 'stop-2', title: 'Alfama Loft', dates: 'Mar 12 to 19', price: '€188', unit: 'per night' },
+              { img: 'stop-3', title: 'Prata Suites', dates: 'Mar 12 to 19', price: '€151', unit: 'per night' },
+            ],
+          },
+          { from: 'agent', text: 'You can book the stay here. Which one?' },
+        ],
+      },
+      {
+        n: '02',
+        title: 'Book',
+        body: 'Room, rate and guest names. The agent confirms the policy it is booking under before it charges anything.',
+        thread: [
+          { from: 'user', text: 'Casa do Rio, river view.' },
+          { from: 'agent', text: 'River room, 7 nights, €1,148 all in. Same checkout as the flights.' },
+          { from: 'user', text: 'Go ahead.' },
+          { from: 'agent', text: 'Booked. Free cancellation until 10 March.' },
+        ],
+      },
+      {
+        n: '03',
+        title: 'Manage',
+        body: 'Late arrival, an extra night, changed dates. The agent re-quotes the stay and keeps the same reservation record.',
+        thread: [
+          { from: 'user', text: 'We land late on the 19th. Can we keep the room until 2pm?' },
+          { from: 'agent', text: 'Late checkout to 2pm is free on your rate. Requesting it now.' },
+          { from: 'agent', text: 'Confirmed. Nothing else on the booking changes.' },
+        ],
+      },
+    ],
+  },
+  'CAR RENTAL': {
+    accent: 'var(--green)',
+    time: '9:57',
+    steps: [
+      {
+        n: '01',
+        title: 'Search',
+        body: 'Pick-up point and a rough plan. The agent finds counters that are still open when the flight lands.',
+        thread: [
+          { from: 'user', text: 'A car at Lisbon airport, automatic, under €50 a day.' },
+          {
+            from: 'agent',
+            text: 'All automatic, with airport pickup.',
+            cards: [
+              { icon: 'car', title: 'Fiat 500X', dates: 'Mar 12 to 19', price: '€44', unit: 'per day' },
+              { icon: 'car', title: 'Renault Captur', dates: 'Mar 12 to 19', price: '€47', unit: 'per day' },
+              { icon: 'car', title: 'Skoda Kamiq', dates: 'Mar 12 to 19', price: '€39', unit: 'per day' },
+            ],
+          },
+          { from: 'agent', text: 'Unlimited mileage on all three. Which one?' },
+        ],
+      },
+      {
+        n: '02',
+        title: 'Book',
+        body: 'Licence, age and payment. The agent fills the counter form and returns one voucher the traveller can show.',
+        thread: [
+          { from: 'user', text: 'The Captur, with a child seat.' },
+          { from: 'agent', text: '€336 for 7 days including the seat. Pay now or at the counter?' },
+          { from: 'user', text: 'Pay now.' },
+          { from: 'agent', text: 'Booked. Pickup details and the voucher are in your inbox.' },
+        ],
+      },
+      {
+        n: '03',
+        title: 'Manage',
+        body: 'Extensions, upgrades and early returns, priced before anything is changed.',
+        thread: [
+          { from: 'user', text: 'Can I return it a day later?' },
+          { from: 'agent', text: 'Yes. The extra day is €47, with no change fee.' },
+          { from: 'user', text: 'Extend it.' },
+          { from: 'agent', text: 'Done. Return is now 20 March at 10am.' },
+        ],
+      },
+    ],
+  },
 }
 
-const STOPS = [
-  { city: 'Lisbon', dates: 'Mar 14 to 21', price: '$312', img: 'stop-1' },
-  { city: 'Marrakesh', dates: 'Mar 14 to 21', price: '$389', img: 'stop-2' },
-  { city: 'Tulum', dates: 'Mar 14 to 21', price: '$431', img: 'stop-3' },
-]
-
-function Phone() {
+function Phone({ thread, time }) {
   return (
     <div className="phone" aria-hidden="true">
       <div className="phone-screen">
         <div className="phone-status">
-          <span>9:41</span>
+          <span>{time}</span>
           <span className="phone-status-icons">
             <i /> <i /> <i />
           </span>
@@ -417,23 +492,37 @@ function Phone() {
           <span className="phone-video" />
         </div>
         <div className="phone-thread">
-          <span className="phone-day">Today 9:41 AM</span>
-          <p className="bubble bubble-user">Find me somewhere warm in March, under $450.</p>
-          <p className="bubble bubble-agent">Three that fit your budget</p>
-          {STOPS.map((stop) => (
-            <div className="stop" key={stop.city}>
-              <img src={`${import.meta.env.BASE_URL}img/${stop.img}.webp`} alt="" width="40" height="40" />
-              <div className="stop-copy">
-                <b>{stop.city}</b>
-                <em>{stop.dates}</em>
-              </div>
-              <div className="stop-price">
-                <b>{stop.price}</b>
-                <em>round trip</em>
-              </div>
-            </div>
-          ))}
-          <p className="bubble bubble-agent">Which one should I hold?</p>
+          <span className="phone-day">Today {time} AM</span>
+          {thread.map((m, i) =>
+            m.cards ? (
+              <Fragment key={i}>
+                {m.text ? <p className="bubble bubble-agent">{m.text}</p> : null}
+                {m.cards.map((card) => (
+                  <div className="stop" key={card.title}>
+                    {card.img ? (
+                      <img src={`${import.meta.env.BASE_URL}img/${card.img}.webp`} alt="" width="40" height="40" />
+                    ) : (
+                      <span className="stop-icon">
+                        <PixelIcon name={card.icon || 'car'} size={24} color="var(--carbon)" />
+                      </span>
+                    )}
+                    <div className="stop-copy">
+                      <b>{card.title}</b>
+                      <em>{card.dates}</em>
+                    </div>
+                    <div className="stop-price">
+                      <b>{card.price}</b>
+                      <em>{card.unit}</em>
+                    </div>
+                  </div>
+                ))}
+              </Fragment>
+            ) : (
+              <p key={i} className={`bubble ${m.from === 'user' ? 'bubble-user' : 'bubble-agent'}`}>
+                {m.text}
+              </p>
+            )
+          )}
         </div>
         <div className="phone-input">
           <span className="phone-plus">+</span>
@@ -448,7 +537,10 @@ function Phone() {
 function SearchAndBook() {
   const [product, setProduct] = useState('FLIGHT')
   const [step, setStep] = useState(0)
-  const steps = PRODUCTS[product]
+  const [phoneStep, setPhoneStep] = useState(0)
+  const config = PRODUCTS[product]
+  const steps = config.steps
+  const thread = (steps[phoneStep] || steps[0]).thread
 
   return (
     <section className="search" id="search-and-book">
@@ -457,10 +549,10 @@ function SearchAndBook() {
       </Reveal>
       <div className="search-grid">
         <Reveal className="search-visual">
-          <Phone />
+          <Phone thread={thread} time={config.time} />
         </Reveal>
         <Reveal className="search-panel" delay={80}>
-          <div className="tabs" role="tablist" aria-label="Travel product">
+          <div className="tabs" role="tablist" aria-label="Travel product" style={{ '--tab-accent': config.accent }}>
             {Object.keys(PRODUCTS).map((key) => (
               <button
                 key={key}
@@ -474,6 +566,7 @@ function SearchAndBook() {
                 onClick={() => {
                   setProduct(key)
                   setStep(0)
+                  setPhoneStep(0)
                 }}
               >
                 / {key}
@@ -491,7 +584,10 @@ function SearchAndBook() {
                       className="step-trigger"
                       aria-expanded={open}
                       aria-controls={`step-${product}-${item.n}`}
-                      onClick={() => setStep(open ? -1 : i)}
+                      onClick={() => {
+                        setStep(open ? -1 : i)
+                        if (!open) setPhoneStep(i)
+                      }}
                     >
                       <span className="step-n">{item.n}</span>
                       <span className="step-title">{item.title}</span>
